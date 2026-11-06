@@ -1,155 +1,78 @@
-# 🎓 EduPulse
+# EduPulse
 
-> AI-Powered Study Pattern Analyzer for Smarter Learning
+AI-powered study pattern analyzer. Students log study sessions, and EduPulse finds productive hours, tracks consistency and score trends, predicts exam scores, and generates personalized recommendations.
 
-EduPulse is an intelligent academic analytics platform that helps students understand their study habits, identify learning patterns, monitor performance trends, and receive personalized recommendations using Machine Learning.
+## Features
 
-The platform transforms study data into actionable insights, enabling students to improve productivity, consistency, and academic performance through data-driven decision making.
+- Account system with JWT login, each student sees only their own data
+- Flashcards, multiple choice quiz mode, and CSV/notes upload for your own subject data
+- Study analytics dashboard with charts for focus by hour and daily minutes
+- ML pattern detection (KMeans) that groups sessions into Deep focus, Steady and Low focus
+- Score trend analysis (Linear Regression) and exam score prediction (Random Forest)
+- Subject-wise strengths, weak areas and rule-based recommendations
 
----
+## Tech stack
 
-## 🚀 Overview
+Frontend: Next.js, React, Tailwind CSS, Recharts
+Backend: FastAPI, SQLAlchemy, PyJWT
+Database: Oracle SQL (SQLite for local development)
+ML: scikit-learn, pandas, NumPy
+Deployment: Docker, AWS EC2
 
-Students often struggle to understand how their study habits affect academic outcomes. Traditional study trackers only record information without providing meaningful analysis.
+## Structure
 
-EduPulse bridges this gap by leveraging Machine Learning and data analytics to uncover hidden study patterns, visualize performance trends, and generate personalized recommendations tailored to individual learning behavior.
-
----
-
-## ✨ Features
-
-### 📊 Study Analytics Dashboard
-- Track study sessions and learning activity
-- Monitor consistency over time
-- Visualize academic progress through interactive charts
-
-### 🤖 AI-Powered Pattern Analysis
-- Detect productive study hours
-- Identify learning behavior trends
-- Analyze study efficiency and consistency
-
-### 📈 Performance Insights
-- Evaluate academic performance trends
-- Discover strengths and weak areas
-- Generate actionable improvement suggestions
-
-### 🎯 Personalized Recommendations
-- AI-generated study guidance
-- Subject-specific improvement strategies
-- Productivity enhancement suggestions
-
-### 📚 Learning Behavior Tracking
-- Monitor study habits
-- Analyze engagement patterns
-- Track long-term academic growth
-
----
-
-## 🏗️ System Workflow
-
-```text
-Student Activity Data
-          │
-          ▼
-Data Collection Layer
-          │
-          ▼
-Data Processing & Analysis
-          │
-          ▼
-Machine Learning Engine
-          │
-          ▼
-Pattern Detection
-          │
-          ▼
-Insight Generation
-          │
-          ▼
-Personalized Recommendations
+```
+EduPulse/
+├── frontend/       Next.js app
+├── backend/        FastAPI API, auth and tests
+├── ml-models/      Pattern analysis and score prediction
+├── database/       Oracle schema
+├── assets/         Images and resources
+└── docker-compose.yml
 ```
 
----
-
-## 🛠️ Tech Stack
-
-### Frontend
-- Next.js
-- React.js
-- Tailwind CSS
-
-### Backend
-- FastAPI
-- Python
-
-### Database
-- Oracle SQL
-
-### Machine Learning
-- Scikit-Learn
-- Pandas
-- NumPy
-
-### Cloud & Deployment
-- AWS EC2
-
----
-
-## 📂 Project Structure
+## Run locally
 
 ```bash
-EduPulse/
-│
-├── frontend/          # User Interface
-├── backend/           # API Services
-├── ml-models/         # Machine Learning Models
-├── database/          # Database Scripts
-├── assets/            # Images and Resources
-└── README.md
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
 ```
 
----
+```bash
+cd frontend
+cp .env.local.example .env.local
+npm install
+npm run dev
+```
 
-## ⚙️ How It Works
+Open http://localhost:3000, create an account and use "Load sample data".
 
-1. Students provide study-related activity data.
-2. The system processes and analyzes learning behavior.
-3. Machine Learning algorithms identify study patterns.
-4. Performance trends are generated and visualized.
-5. Personalized recommendations are created.
-6. Students receive insights to improve learning outcomes.
+## Tests
 
----
+```bash
+cd backend && pytest
+```
 
-## 🎯 Future Enhancements
+## Oracle
 
-- AI Study Assistant
-- Smart Timetable Generator
-- Exam Score Prediction
-- Real-Time Productivity Tracking
-- Multi-User Academic Dashboard
-- Learning Goal Recommendation System
+Run `database/schema.sql`, then set `DATABASE_URL=oracle+oracledb://USER:PASSWORD@HOST:1521/?service_name=XEPDB1` in `backend/.env`.
 
----
+## Docker and AWS EC2
 
-## 💡 Use Cases
+```bash
+cp backend/.env.example backend/.env
+NEXT_PUBLIC_API_URL=http://<ec2-public-ip>:8000 docker compose up -d --build
+```
 
-- Students seeking better study habits
-- Academic performance monitoring
-- Learning behavior analysis
-- Personalized study planning
-- Productivity improvement
+Open ports 3000 and 8000 in the EC2 security group. Set a long random `SECRET_KEY`, restrict `ALLOWED_ORIGINS` to your frontend URL, and set `ALLOW_SEED=0` in production.
 
----
+## Future enhancements
 
-## 👩‍💻 Author
+AI Study Assistant, Smart Timetable Generator, Real-Time Productivity Tracking, Learning Goal Recommendation System
 
-**Sudiksha Srivastava**
+## Author
 
-B.Tech Student | AI & Machine Learning Enthusiast
-
+Sudiksha Srivastava, B.Tech Student, AI & Machine Learning Enthusiast
 GitHub: https://github.com/SrivastavSudiksha
-
----
-
-⭐ If you found this project interesting, consider giving it a star.
