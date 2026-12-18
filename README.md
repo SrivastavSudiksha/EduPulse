@@ -1,78 +1,55 @@
 # EduPulse
 
-AI-powered study pattern analyzer. Students log study sessions, and EduPulse finds productive hours, tracks consistency and score trends, predicts exam scores, and generates personalized recommendations.
+Study Pattern Analyzer using Artificial Intelligence. Study logs recorded by students, and EduPulse analyses their optimal times for studying, consistency, predict exam scores and give recommendations.
 
 ## Features
 
-- Account system with JWT login, each student sees only their own data
-- Flashcards, multiple choice quiz mode, and CSV/notes upload for your own subject data
-- Study analytics dashboard with charts for focus by hour and daily minutes
-- ML pattern detection (KMeans) that groups sessions into Deep focus, Steady and Low focus
-- Score trend analysis (Linear Regression) and exam score prediction (Random Forest)
-- Subject-wise strengths, weak areas and rule-based recommendations
+- Authentication using JWT where only the user-specific data is visible to him/her
+- Flashcards, Quiz and CSV Notes import for your own subjects
+- Graphs on dashboard showing your concentration pattern per hour and daily minutes studied
+- KMeans algorithm groups your study session into three categories, Deep, Steady and Low concentration
+- Linear regression analysis to find score trend, Random forest for exam score prediction
+- Strengths, weaknesses and recommendations for all subjects
 
-## Tech stack
+## Made with
 
-Frontend: Next.js, React, Tailwind CSS, Recharts
-Backend: FastAPI, SQLAlchemy, PyJWT
-Database: Oracle SQL (SQLite for local development)
-ML: scikit-learn, pandas, NumPy
-Deployment: Docker, AWS EC2
+Next.js, React, Tailwind CSS, Recharts · FastAPI, SQLAlchemy, PyJWT · Oracle SQL (SQLite locally) · scikit-learn, pandas, NumPy · Docker, AWS EC2
 
-## Structure
+## Architecture
 
-```
-EduPulse/
-├── frontend/       Next.js app
-├── backend/        FastAPI API, auth and tests
-├── ml-models/      Pattern analysis and score prediction
-├── database/       Oracle schema
-├── assets/         Images and resources
-└── docker-compose.yml
-```
+![EduPulse Architecture](docs/architecture.png)
 
-## Run locally
+## Running it locally
 
 ```bash
+### Backend
 cd backend
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
-```
 
-```bash
+### Frontend
 cd frontend
 cp .env.local.example .env.local
 npm install
 npm run dev
+
 ```
 
-Open http://localhost:3000, create an account and use "Load sample data".
+Navigate to http://localhost:3000, sign up for an account and click on "Load sample data". Tests can be executed using `cd backend && pytest`.
 
-## Tests
+## Deployment
 
-```bash
-cd backend && pytest
-```
-
-## Oracle
-
-Run `database/schema.sql`, then set `DATABASE_URL=oracle+oracledb://USER:PASSWORD@HOST:1521/?service_name=XEPDB1` in `backend/.env`.
-
-## Docker and AWS EC2
+Copy `backend/.env.example` to `backend/.env`, and execute the following command:
 
 ```bash
-cp backend/.env.example backend/.env
 NEXT_PUBLIC_API_URL=http://<ec2-public-ip>:8000 docker compose up -d --build
 ```
 
-Open ports 3000 and 8000 in the EC2 security group. Set a long random `SECRET_KEY`, restrict `ALLOWED_ORIGINS` to your frontend URL, and set `ALLOW_SEED=0` in production.
+Ensure that you open ports 3000 and 8000, use a long random `SECRET_KEY`, configure `ALLOWED_ORIGINS` to your frontend URL and `ALLOW_SEED=0` in production environment. Use `database/schema.sql` in case of Oracle, and set `DATABASE_URL` in `backend/.env`.
 
-## Future enhancements
+## Future Work
 
-AI Study Assistant, Smart Timetable Generator, Real-Time Productivity Tracking, Learning Goal Recommendation System
+AI study assistant, smart timetable creator, real-time productivity monitor, learning goals suggestions.
 
-## Author
-
-Sudiksha Srivastava, B.Tech Student, AI & Machine Learning Enthusiast
-GitHub: https://github.com/SrivastavSudiksha
+Created by Sudiksha Srivastav · [GitHub](https://github.com/SrivastavSudiksha)a
